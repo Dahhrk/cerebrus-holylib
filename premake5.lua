@@ -200,6 +200,8 @@ CreateWorkspace({name = "holylib", abi_compatible = true})
 			buildoptions({"-mcx16"}) -- Should solve this: undefined reference to `__sync_bool_compare_and_swap_16'
 			links("luajit_64")
 			links("opus_64")
+			removelinks({"tier0_srv", "vstdlib_srv"}) -- x64 servers ship libtier0.so/libvstdlib.so without the _srv suffix; the engine process provides the symbols at runtime
+			files(sourcePath .. "sourcesdk/tier0/threadtools_x64_linux.cpp")
 
 		filter({"system:linux", "platforms:x86"})
 			libdirs(rootDir .. "libs/linux32")
